@@ -1,0 +1,342 @@
+{
+ "frames": {
+  "train": 2000,
+  "test": 600
+ },
+ "K_median_db": -1.9301443099975586,
+ "K_min_db": -4.315117835998535,
+ "K_max_db": 98.06784057617188,
+ "sel_median_db": 0.456977516412735,
+ "corr_median": 0.2698395848274231,
+ "results": {
+  "0.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 0.22291666666666668,
+    "swserved": 0.22327491814949207,
+    "outcrit": 0.765,
+    "outage": 0.36666666666666664
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 0.21875,
+    "swserved": 0.2197397144049938,
+    "outcrit": 0.7533333333333333,
+    "outage": 0.36666666666666664
+   },
+   "Handcrafted DPP": {
+    "pow": 0.5298314094543457,
+    "served": 0.41375,
+    "swserved": 0.42332815893041903,
+    "outcrit": 0.3433333333333334,
+    "outage": 0.36666666666666664
+   },
+   "Single-teacher": {
+    "pow": 0.533387303352356,
+    "served": 0.41652684563758396,
+    "swserved": 0.42616928751384464,
+    "outcrit": 0.3389261744966443,
+    "outage": 0.3624161073825503,
+    "pow_std": 0.0,
+    "served_std": 5.551115123125783e-17,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.534644091129303,
+    "served": 0.41644295302013423,
+    "swserved": 0.4249416086626801,
+    "outcrit": 0.3889261744966443,
+    "outage": 0.3624161073825503,
+    "pow_std": 0.0005263832589116436,
+    "served_std": 0.0001677852348993314,
+    "swserved_std": 0.0008609475440742205,
+    "outcrit_std": 0.027882655138041616,
+    "outage_std": 0.0
+   }
+  },
+  "5.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 0.5966666666666667,
+    "swserved": 0.5970968713726851,
+    "outcrit": 0.3933333333333333,
+    "outage": 0.185
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 0.59125,
+    "swserved": 0.5923496919847417,
+    "outcrit": 0.385,
+    "outage": 0.185
+   },
+   "Handcrafted DPP": {
+    "pow": 0.4797358810901642,
+    "served": 0.705,
+    "swserved": 0.7123581997298846,
+    "outcrit": 0.15833333333333333,
+    "outage": 0.185
+   },
+   "Single-teacher": {
+    "pow": 0.4829556345939636,
+    "served": 0.709731543624161,
+    "swserved": 0.7171391272448502,
+    "outcrit": 0.15268456375838924,
+    "outage": 0.17953020134228187,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.48367340564727784,
+    "served": 0.709731543624161,
+    "swserved": 0.7165488307955791,
+    "outcrit": 0.17718120805369125,
+    "outage": 0.17953020134228187,
+    "pow_std": 0.0007062846731546789,
+    "served_std": 0.0,
+    "swserved_std": 0.0005988862956975322,
+    "outcrit_std": 0.01713053559476539,
+    "outage_std": 0.0
+   }
+  },
+  "10.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 0.7825,
+    "swserved": 0.782984959809365,
+    "outcrit": 0.20499999999999996,
+    "outage": 0.03
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 0.7845833333333333,
+    "swserved": 0.7857291263585011,
+    "outcrit": 0.19333333333333336,
+    "outage": 0.03
+   },
+   "Handcrafted DPP": {
+    "pow": 0.3620256185531616,
+    "served": 0.8808333333333334,
+    "swserved": 0.8920056086354291,
+    "outcrit": 0.0016666666666667052,
+    "outage": 0.03
+   },
+   "Single-teacher": {
+    "pow": 0.3587573766708374,
+    "served": 0.8850671140939598,
+    "swserved": 0.894869147881445,
+    "outcrit": 0.001677852348993314,
+    "outage": 0.02348993288590604,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 1.1102230246251565e-16,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.35989309549331666,
+    "served": 0.8850671140939598,
+    "swserved": 0.8939230782457706,
+    "outcrit": 0.027516778523489927,
+    "outage": 0.02348993288590604,
+    "pow_std": 0.0012665417189402415,
+    "served_std": 0.0,
+    "swserved_std": 0.001115252749151006,
+    "outcrit_std": 0.033229949431348,
+    "outage_std": 0.0
+   }
+  },
+  "15.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 0.9704166666666667,
+    "swserved": 0.9720598261523412,
+    "outcrit": 0.023333333333333317,
+    "outage": 0.0
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 0.9729166666666667,
+    "swserved": 0.9760121279665991,
+    "outcrit": 0.010000000000000009,
+    "outage": 0.0
+   },
+   "Handcrafted DPP": {
+    "pow": 0.19893859326839447,
+    "served": 0.9908333333333333,
+    "swserved": 0.9926162003118987,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Single-teacher": {
+    "pow": 0.19474129974842072,
+    "served": 0.9924496644295301,
+    "swserved": 0.9930916041802778,
+    "outcrit": 0.0023489932885906173,
+    "outage": 0.0,
+    "pow_std": 0.00018684569350820425,
+    "served_std": 0.0008389261744966347,
+    "swserved_std": 0.0016251824773879534,
+    "outcrit_std": 0.003913390533453237,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.19500729739665984,
+    "served": 0.9928691275167785,
+    "swserved": 0.9937259830565337,
+    "outcrit": 0.002348993288590595,
+    "outage": 0.0,
+    "pow_std": 0.00044619821009506426,
+    "served_std": 0.0,
+    "swserved_std": 0.0003864144299306295,
+    "outcrit_std": 0.00469798657718119,
+    "outage_std": 0.0
+   }
+  },
+  "20.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Handcrafted DPP": {
+    "pow": 0.06740909814834595,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Single-teacher": {
+    "pow": 0.06487001478672028,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.06487001478672028,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   }
+  },
+  "25.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Handcrafted DPP": {
+    "pow": 0.021316630765795708,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Single-teacher": {
+    "pow": 0.02051369845867157,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.02051369845867157,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   }
+  },
+  "30.0": {
+   "Uniform": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Water-filling": {
+    "pow": 1.0,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Handcrafted DPP": {
+    "pow": 0.00674091000109911,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0
+   },
+   "Single-teacher": {
+    "pow": 0.00648700213059783,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   },
+   "Proposed": {
+    "pow": 0.00648700213059783,
+    "served": 1.0,
+    "swserved": 1.0,
+    "outcrit": 0.0,
+    "outage": 0.0,
+    "pow_std": 0.0,
+    "served_std": 0.0,
+    "swserved_std": 0.0,
+    "outcrit_std": 0.0,
+    "outage_std": 0.0
+   }
+  }
+ }
+}
