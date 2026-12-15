@@ -27,12 +27,9 @@ import torch
 import torch.nn as nn
 from torch.nn.utils.parametrizations import spectral_norm
 
-DATA = os.environ.get("MAMIMO_CSI_DIR", r"E:\U2UData-2\MaMIMO-UAV_3D_CSI")
-OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TMP = os.path.join(OUT, "results")
-WEIGHTS = os.path.join(OUT, "weights")
-os.makedirs(TMP, exist_ok=True)
-os.makedirs(WEIGHTS, exist_ok=True)
+DATA = r"E:\U2UData-2\MaMIMO-UAV_3D_CSI"
+OUT = r"D:\ace\uavsenmatic"
+TMP = os.path.join(OUT, ".tmp")
 
 ANT = list(range(8))          # 8-element subarray of the 64-element patch
 BANDS = [(0, 25), (25, 50), (50, 75), (75, 100)]
@@ -160,30 +157,38 @@ def _prioritise(g, sig2, val):
     return p
 
 
+def _normalise(v):
+    """Map arbitrary real values to [0, 1] per row without division by zero.
+
+    Positive rows keep the original min-max behaviour (v / row_max, clipped to
+    [0, 1]).  Rows where every entry is <= 0 use a logistic compression so the
+    target stays strictly inside (0, 0.5] and no -1e12 outlier is produced.
+    """
+    v = np.asarray(v, dtype=np.float64)
+    vmax = v.max(axis=1, keepdims=True)
+    pos = np.clip(v / np.maximum(vmax, 1e-12), 0.0, 1.0)
+    neg = 0.5 / (1.0 + np.exp(-v))
+    return np.where(vmax > 0, pos, neg)
+
+
 def sched_dpp(g, sig2, alphas=None):
     """Hand-crafted DPP value: analytic marginal gain minus alpha * power."""
     need = req_power(g, sig2)
     r = np.log2(1 + g * (P_MAX / NB) / sig2)
     if alphas is None:
         val = r - 1.0 * (P_MAX / NB)
-        val = val / np.maximum(val.max(axis=1, keepdims=True), 1e-12)
+        val = _normalise(val)
         return _prioritise(g, sig2, val), val
     out = []
     for a in alphas:
-        v = r - a * (P_MAX / NB)
-        v = v / np.maximum(v.max(axis=1, keepdims=True), 1e-12)
+        v = _normalise(r - a * (P_MAX / NB))
         out.append(v)
     return out
 
 
-def _normalise(v):
-    v = np.maximum(v, 1e-6)
-    return v / v.max(axis=1, keepdims=True)
-
-
 # ------------------------------------------------------------------ value network
 class ValueNet(nn.Module):
-    def __init__(self, nf=65, nt=NB, ds=DS, beta=BETA_IB):
+    def __init__(self, nf=66, nt=NB, ds=DS, beta=BETA_IB):
         super().__init__()
         self.beta = beta
         self.conv1 = spectral_norm(nn.Conv1d(nf, 32, 3, padding=1))
@@ -207,9 +212,18 @@ class ValueNet(nn.Module):
 
 
 def build_frames(H, g):
+    """Build W x F input windows per sample.
+
+    Channels: [Re(H) 32 | Im(H) 32 | SNR_scalar | g_scalar]  -> 66 channels.
+    The g channel carries the per-band log gain (band-mean dB / 10); the SNR
+    channel is a placeholder filled per evaluation SNR so that the gain and
+    SNR never overwrite each other (P2 fix).
+    """
     S = H.shape[0]
     feat = np.concatenate([H.real.reshape(S, -1), H.imag.reshape(S, -1)], axis=1).astype(np.float32)
-    feat = np.concatenate([feat, (10 * np.log10(g).mean(axis=1) / 10)[:, None]], axis=1)
+    gg = (10 * np.log10(np.maximum(g, 1e-20)).mean(axis=1) / 10).astype(np.float32)[:, None]
+    snr = np.full((S, 1), 0.5, dtype=np.float32)
+    feat = np.concatenate([feat, gg, snr], axis=1)   # (S, 66)
     win = np.stack([feat[i:i + S - W + 1] for i in range(W)], axis=1)
     return win, np.arange(W - 1, S)
 
@@ -253,7 +267,7 @@ def train_nets(Htr, gtr, tag, seeds=SEEDS, epochs=60, bs=32, lr=1e-3, single=Fal
                 tot += float(loss.detach()) * len(bi)
             hist.append(tot / X.shape[0])
         nets.append(net); curves.append(hist)
-        torch.save(net.state_dict(), os.path.join(WEIGHTS, f'net_{tag}_s{seed}.pt'))
+        torch.save(net.state_dict(), os.path.join(TMP, f'net_{tag}_s{seed}.pt'))
     return nets, np.array(curves)
 
 
