@@ -8,7 +8,7 @@ Qinmin Wang, Zixin Wang, Xiaochuan Xie, Peipei Li, and Chuxiang Chen
 
 | Path | Paper artifact |
 |---|---|
-| `code/make_figs.py` | regenerates **Figs. 1-2**; also contains the full **Table 2** numbers (15 dB operating point, five seeds, mean +/- std) |
+| `code/simulation4/` | Monte-Carlo simulator for Section 4: `sim.py` generates the Rician channels, runs the closed-loop formation and all eight schemes plus three ablations over five seeds; `plot_results.py` renders **Figs. 1-2** from `results.json` (mean +/- one seed std). **Table 2** is the 15 dB operating point of the same `results.json`. No curve is parameterised by hand. |
 | `code/measured_validation.py` | measurement-driven replay driver: loads the measured UAV-to-array CSI dataset, computes the per-band link gains, trains the value networks over five seeds, and writes the result files |
 | `code/plot_measurement_figs.py` | regenerates **Figs. 3-4** and prints the **Table 3** source numbers |
 | `code/plot_tracking_replay.py` | regenerates **Fig. 5** from the replayed error traces |
@@ -19,9 +19,10 @@ Qinmin Wang, Zixin Wang, Xiaochuan Xie, Peipei Li, and Chuxiang Chen
 ## Requirements
 
 Python >= 3.10 with `numpy`, `matplotlib`, `torch`.
-Regenerate the simulated comparison with `python code/make_figs.py` and the
-measurement-driven figures with `python code/plot_measurement_figs.py`
-(both write into `figures/`).
+Regenerate the simulated comparison with `cd code/simulation4 && python sim.py`
+then `python plot_results.py` (use `--quick` on both for a fast smoke test);
+regenerate the measurement-driven figures with `python code/plot_measurement_figs.py`.
+Copy the resulting figures into `figures/` for the manuscript.
 
 ## Measured datasets
 
@@ -32,8 +33,8 @@ variable `MAMIMO_CSI_DIR` to a local copy of the dataset. The derived
 per-band link-gain cache shipped in `results/` allows Figs. 3-4 to be
 regenerated without the raw measurements.
 
-The synthetic MIMO simulation driver of the paper's Section 4 is available
-from the corresponding author on reasonable request.
+The complete synthetic simulation driver of Section 4 is provided in
+`code/simulation4/` (no reasonable-request step is needed).
 
 ## Contact
 
