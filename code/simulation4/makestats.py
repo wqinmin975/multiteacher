@@ -78,6 +78,18 @@ def main():
             for (k, stat, p, rbc), qv in zip(rows, q):
                 out['tests'][snr][m][k] = {'stat': stat, 'p': p, 'q': float(qv),
                                            'rbc': rbc, 'significant': bool(qv < ALPHA)}
+    # effect size / discordant-seed summary for the two training-regularisation ablations
+    out['ablations_neutral'] = {}
+    for m in METRICS:
+        disc = []
+        for snr in SNRS:
+            for k in ('ablA', 'ablB'):
+                a, b = raw[snr]['proposed'][m], raw[snr][k][m]
+                n_disc = int(np.sum(np.sign(a - b) > 0))  # seeds on which proposed has the smaller value
+                sign = -1 if m != 'pow' else 1            # smaller is better for err/out, not for pow
+                n_better = int(np.sum(sign * (a - b) > 0)) if m != 'pow' else int(np.sum((a - b) < 0))
+                disc.append((snr, k, n_better, int(np.sum((a - b) == 0))))
+        out['ablations_neutral'][m] = disc
     json.dump(out, open(os.path.join(HERE, 'stats_summary.json'), 'w', encoding='utf-8'), indent=1)
 
     # ---- LaTeX table: 15 dB err/out significance per scheme ----
