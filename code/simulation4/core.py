@@ -27,7 +27,7 @@ CFG = dict(
     E_REF=1.0, E_BAR=0.25, E_SCALE=0.45,
     ALPHA=1.0, ALPHAS=(0.1, 1.0, 5.0),
     SNR_DB=tuple(range(0, 31, 5)),
-    SEEDS=(0, 1, 2, 3, 4),
+    SEEDS=tuple(range(20)),
     OFFSETS=np.array([[2., 0., 0.], [0., 2., 0.], [-2., 0., 0.]]),
 )
 OFF = CFG['OFFSETS']

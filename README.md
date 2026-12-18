@@ -8,7 +8,7 @@ Qinmin Wang, Zixin Wang, Xiaochuan Xie, Peipei Li, and Chuxiang Chen
 
 | Path | Paper artifact |
 |---|---|
-| `code/simulation4/` | Monte-Carlo simulator for Section 4: `sim.py` generates the Rician channels, runs the closed-loop formation and all eight schemes plus three ablations over five seeds; `plot_results.py` renders **Figs. 1-2** from `results.json` (mean +/- one seed std). **Table 2** is the 15 dB operating point of the same `results.json`. No curve is parameterised by hand. |
+| `code/simulation4/` | Monte-Carlo simulator for Section 4: `sim.py` generates the Rician channels, runs the closed-loop formation and all eight schemes plus three ablations over twenty seeds; `plot_results.py` renders **Figs. 1-2** from `results.json` (mean +/- one seed std). **Table 2** is the 15 dB operating point of the same `results.json`. No curve is parameterised by hand. |
 | `code/measured_validation.py` | measurement-driven replay driver: loads the measured UAV-to-array CSI dataset, computes the per-band link gains, trains the value networks over five seeds, and writes the result files |
 | `code/plot_measurement_figs.py` | regenerates **Figs. 3-4** and prints the **Table 3** source numbers |
 | `code/plot_tracking_replay.py` | regenerates **Fig. 5** from the replayed error traces |
@@ -20,7 +20,12 @@ Qinmin Wang, Zixin Wang, Xiaochuan Xie, Peipei Li, and Chuxiang Chen
 
 Python >= 3.10 with `numpy`, `matplotlib`, `torch`.
 Regenerate the simulated comparison with `cd code/simulation4 && python sim.py`
-then `python plot_results.py` (use `--quick` on both for a fast smoke test);
+then `python plot_results.py` (use `--quick` on both for a fast smoke test).
+The paired statistics of Table 3 are produced by `python makestats.py`, which reads
+`results.json` (including the per-seed raw values) and writes `stats_summary.json`
+(bootstrap 95% intervals, two-sided Wilcoxon signed-rank tests, Benjamini-Hochberg
+adjusted q-values and rank-biserial effect sizes). The full run takes about 67
+minutes on a desktop CPU (twenty seeds x seven SNR points x twenty episodes).
 regenerate the measurement-driven figures with `python code/plot_measurement_figs.py`.
 Copy the resulting figures into `figures/` for the manuscript.
 

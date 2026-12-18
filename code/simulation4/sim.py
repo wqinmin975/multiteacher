@@ -387,6 +387,7 @@ def run():
             for m in ['err', 'pow', 'out']:
                 agg[m] = float(np.mean([r[m] for r in raw]))
                 agg[m + '_std'] = float(np.std([r[m] for r in raw]))
+            agg['raw'] = [{m: float(r[m]) for m in ['err', 'pow', 'out']} for r in raw]
             out['results'][str(snr)][k] = agg
     path = os.path.join(HERE, 'results_quick.json' if quick else 'results.json')
     with open(path, 'w', encoding='utf-8') as f:
